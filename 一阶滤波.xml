@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Xinje company" productName="XS Studio V2.3.2" productVersion="XS Studio V2.3.2" creationDateTime="2026-12-14T17:53:53.9847645" />
+  <contentHeader name="滤波集成块260814.project" modificationDateTime="2026-08-25T16:07:34.4492097">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="FB_LowPass1st" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="In">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 输入信号</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Alpha">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 当前滤波系数0-1，越小滤波越强</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Enable">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 使能</xhtml>
+              </documentation>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="Out">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 滤波输出</xhtml>
+              </documentation>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="y">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 内部状态</xhtml>
+              </documentation>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT enable THEN
+    Out := In;
+ELSE
+
+    IF (Alpha &lt;= 0.0) OR (Alpha &gt;= 1.0) THEN
+        // 参数异常时直接跟随输入
+        Alpha := 1.0;
+        y := In;
+    ELSE
+        y := y + Alpha * (In - y);
+    END_IF;
+    Out := y;
+END_IF;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>81d7f4c7-ca89-4c7d-9920-1cc83a4accf8</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="FB_LowPass1st" ObjectId="81d7f4c7-ca89-4c7d-9920-1cc83a4accf8" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
